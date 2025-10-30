@@ -3,6 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 import logging
 import uvicorn
 from api import employee_data
+from api import career_ladder
+from api import query
 from services.telemetry_client import telemetry_client
 
 
@@ -37,6 +39,8 @@ app.add_middleware(
 # app.include_router(script_generation.router)
 # app.include_router(regenerate.router)
 app.include_router(employee_data.router)
+app.include_router(career_ladder.router)
+app.include_router(query.router)
 
 @app.get("/")
 async def root():

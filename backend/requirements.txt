@@ -7,3 +7,4 @@ uvicorn
 applicationinsights
 opencensus-ext-azure
 openai
+azure-search-documents

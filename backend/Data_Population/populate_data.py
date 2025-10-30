@@ -9,20 +9,17 @@ load_dotenv()
 # ----------------------------
 # 1️⃣ Configuration
 # ----------------------------
-COSMOS_CONNECTION_STRING = os.getenv("COSMOS_CONN_STRING")
-DATABASE_NAME = "optiSkillDB"
+COSMOS_CONNECTION_STRING = "AccountEndpoint=https://cdb-optiskill-prod-use2-1.documents.azure.com:443/;AccountKey=giEC6TvVoWcb7ohCwE9sdiBxp1wKcYQ68UXXeQNTORvQ0aMN55cc2eQWzUXwBGx6AfsYuIWUw1lzACDbq2ztiw==;"
+DATABASE_NAME = "elevate_db"
 CONTAINER_NAME = "optiSkillContainer"
-PARTITION_KEY = "/id"  # adjust if you have another partition key
-
-EXCEL_FILE = "Book1 (1).xlsx"  # path to your Excel file
-SHEET_NAME = "Sheet1"     # specify if not the first sheet
-
+PARTITION_KEY = "/id"  
+EXCEL_FILE = "Book1 (1).xlsx"  
+SHEET_NAME = "Sheet1"    
 client = CosmosClient.from_connection_string(COSMOS_CONNECTION_STRING)
 database = client.create_database_if_not_exists(DATABASE_NAME)
 container = database.create_container_if_not_exists(
     id=CONTAINER_NAME,
-    partition_key=PartitionKey(path=PARTITION_KEY),
-    offer_throughput=400
+    partition_key=PartitionKey(path=PARTITION_KEY)
 )
 
 # ----------------------------

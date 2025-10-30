@@ -37,6 +37,8 @@ def query_career_assistant(request: QueryRequest):
 
         Now answer the user's question: {request.query}
         # General Guidelines:
+        - If a user greets you, greet them back.
+        - If the user asks for your identity, respond that you are a career guidance assistant.
         - The answer should be concise and relevant and summarize key points.
         - Use the data provided above to inform your response.
         - Do not make up information not present in the data.

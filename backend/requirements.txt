@@ -1,0 +1,9 @@
+azure-cosmos
+pandas
+openpyxl
+dotenv
+fastapi
+uvicorn
+applicationinsights
+opencensus-ext-azure
+openai

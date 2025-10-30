@@ -15,12 +15,12 @@ router = APIRouter(prefix="/api/v1", tags=["Career Assistant"])
 def query_career_assistant(request: QueryRequest):
     try:
         # Step 1: Fetch employee and KRA data
-        employee_data = get_employee_skills(request.employee_zoho_id)
+        employee_data = get_employee_skills(request.email_id)
         if not employee_data:
             raise HTTPException(status_code=404, detail="Employee not found")
 
         kra_data = get_kra_by_level(employee_data["Level"])
-        history = get_conversation_history(request.user_id)
+        history = get_conversation_history(request.email_id)
         # promotion_docs = query_promotion_policies(request.query)
 
         # Step 2: Build context prompt
